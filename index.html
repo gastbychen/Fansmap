@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FansMap - 粉丝圣地巡礼地图</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部悬浮栏 - TOP10偶像 -->
+        <div class="top-bar">
+            <div class="top-bar-content">
+                <h1 class="logo" onclick="showMap()">FansMap</h1>
+                <div class="top-idols">
+                    <div class="idol-avatars" id="topIdols">
+                        <!-- TOP10偶像头像将通过JS动态加载 -->
+                    </div>
+                </div>
+                <div class="user-menu">
+                    <button class="btn-profile" onclick="showProfile()">我的</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 地图视图 -->
+            <div id="mapView" class="view active">
+                <div id="map" class="map-container"></div>
+                
+                <!-- 地点详情弹窗 -->
+                <div id="locationModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeModal()">&times;</span>
+                        <div id="locationDetails">
+                            <!-- 地点详情内容 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人中心视图 -->
+            <div id="profileView" class="view">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <h2>我的</h2>
+                        <button class="btn-back" onclick="showMap()">返回地图</button>
+                    </div>
+                    
+                    <div class="profile-sections">
+                        <!-- 收藏地址 -->
+                        <section class="profile-section">
+                            <h3>收藏地址</h3>
+                            <div id="wishList" class="wish-list">
+                                <!-- 收藏列表 -->
+                            </div>
+                        </section>
+
+                        <!-- 关注Tag -->
+                        <section class="profile-section">
+                            <h3>关注艺人</h3>
+                            <div id="followList" class="follow-list">
+                                <!-- 关注列表 -->
+                            </div>
+                        </section>
+
+                        <!-- Mark日志 -->
+                        <section class="profile-section">
+                            <h3>到访记录</h3>
+                            <div id="markCalendar" class="mark-calendar">
+                                <!-- 日历视图 -->
+                            </div>
+                        </section>
+
+                        <!-- 艺人地点映射统计 -->
+                        <section class="profile-section">
+                            <h3>数据统计</h3>
+                            <div id="mappingStats" class="mapping-stats">
+                                <!-- 映射关系统计 -->
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tag详情视图 -->
+            <div id="tagView" class="view">
+                <div class="tag-container">
+                    <div class="tag-header">
+                        <button class="btn-back" onclick="showProfile()">返回</button>
+                        <h2 id="tagTitle">艺人详情</h2>
+                    </div>
+                    <div id="tagLocations" class="tag-locations">
+                        <!-- Tag关联的坐标点 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 脚本文件 -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

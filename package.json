@@ -1,0 +1,33 @@
+{
+  "name": "fansmap",
+  "version": "1.0.0",
+  "description": "A fan location mapping application with artist-location relationship management",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 server.py",
+    "dev": "python3 server.py",
+    "deploy": "./deploy.sh"
+  },
+  "keywords": [
+    "fan",
+    "location",
+    "mapping",
+    "artist",
+    "interactive",
+    "web-app"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/fansmap.git"
+  },
+  "homepage": "https://fansmap.vercel.app",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "^1.10.0"
+  },
+  "devDependencies": {}
+}
